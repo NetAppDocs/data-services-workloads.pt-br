@@ -6897,7 +6897,6 @@
   <block id="9744964a1ca6fbce3b75a4f5042f9597" category="section-title">Melhorias na migração de Storage VM</block>
   <block id="e6567f9c034c2cedd4efbe2f207f9b2a" category="paragraph">O Workload Factory oferece orientação aprimorada na interface de usuário para migrar VMs de storage. Isso inclui instruções passo a passo e uma execução de teste antes de confirmar a migração para produção.</block>
   <block id="5d9883007f4bc5361c0311ad3ad7cfd1" category="inline-link-macro">Saiba mais sobre a migração de VM de storage</block>
-  <block id="f9aacc67b23285dcf36836993d0a0240" category="paragraph"><block ref="f9aacc67b23285dcf36836993d0a0240" category="inline-link-macro-rx"></block></block>
   <block id="f96336c52a88a7b30c68866854b7e3f2" category="section-title">Melhoria na notificação por e-mail de atraso de replicação</block>
   <block id="1e403f6a94558e4fb3362faed8f74a9b" category="paragraph">Quando ocorre um grande número de eventos relacionados de atraso de replicação, o Workload Factory os consolida automaticamente em uma única notificação por e-mail para que você não fique sobrecarregado com notificações.</block>
   <block id="f45963c176c2d5c66e1ddbfab6e6a59e" category="section-title">Aprimoramento do gerenciamento automático de capacidade</block>
@@ -7112,4 +7111,5 @@
   <block id="e50148793a31ae443693925cfda40d91" category="paragraph">A calculadora compara todos os tipos de instância e seleciona automaticamente a opção de menor custo. Uma nova seção de comparação exibe as configurações de host do Exchange Virtual Server lado a lado, facilitando a escolha da melhor configuração para suas necessidades.</block>
   <block id="0665cdd8950328e06e0db9b1e16938d3" category="inline-link-macro">Calcule a economia estimada para Exchange Virtual Server</block>
   <block id="536315c4cd9e40b477f48fcc8b1863a7" category="paragraph"><block ref="536315c4cd9e40b477f48fcc8b1863a7" category="inline-link-macro-rx"></block></block>
+  <block id="d708ba996885d5ea1c1b9727bc557415" category="paragraph"><block ref="d708ba996885d5ea1c1b9727bc557415" category="inline-link-macro-rx"></block></block>
 </blocks>
