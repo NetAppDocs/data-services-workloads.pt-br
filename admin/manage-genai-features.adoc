@@ -1,7 +1,7 @@
 ---
 sidebar: sidebar 
 permalink: admin/manage-genai-features.html 
-keywords: gen ai, generative ai, bedrock, ask me, custom dashboards, rules builder, cloudshell ai, ems analyzer, db log analyzer, latency analyzer, byom, bring your own model, administration 
+keywords: gen ai, generative ai, bedrock, ask me, custom dashboards, custom rules, cloudshell ai, ems analyzer, db log analyzer, latency analyzer, byom, bring your own model, administration 
 summary: Controle o acesso aos recursos de IA baseados no Bedrock no Workload Factory. Você pode desativar os recursos de IA ou usar o Bedrock gerenciado pela NetApp ou pelo cliente. 
 ---
 = Gerencie recursos de IA no NetApp Workload Factory
@@ -21,7 +21,7 @@ Controle o acesso aos recursos de IA no Workload Factory. Você pode desativar o
 [[about-ai-features]]
 == Sobre os recursos de IA
 
-O Workload Factory inclui diversos recursos com tecnologia de IA que aprimoram sua experiência, como o Ask Me, agentes de IA, painéis personalizados, o Rule builder e analisadores para EMS, logs de banco de dados e latência.
+O Workload Factory inclui diversos recursos com tecnologia de IA que aprimoram sua experiência, como "Ask Me", agentes de IA, painéis personalizados, regras personalizadas e analisadores para EMS, logs de banco de dados e latência.
 
 Como administrador do Workload Factory, você pode controlar como esses recursos usam IA na página de configurações de IA.
 
@@ -44,11 +44,11 @@ NetApp-gerenciado Bedrock (Recomendado):: Utilize um serviço AWS Bedrock gerenc
 Bedrock gerenciado pelo cliente:: Use sua própria configuração do AWS Bedrock.
 +
 --
-* Para obter os melhores resultados, NetApp recomenda usar o Anthropic Claude Sonnet 4.5 ou 4.6 com sua configuração do Amazon Bedrock
+* Para obter os melhores resultados, NetApp recomenda usar o modelo Anthropic Claude Sonnet mais recente com sua configuração do Amazon Bedrock.
 
 
 --
-Recursos do GenAI desativados:: Desativa todos os recursos de IA. Os usuários não poderão mais usar o Ask Me, o AI Agent, analisadores, painéis personalizados, o criador de regras ou outras ferramentas com tecnologia de IA.
+Recursos do GenAI desativados:: Desativa todos os recursos de IA. Os usuários não poderão mais usar o "Ask Me", o AI Agent, analisadores, painéis personalizados, regras personalizadas ou outras ferramentas com tecnologia de IA.
 
 
 

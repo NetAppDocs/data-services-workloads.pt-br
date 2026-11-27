@@ -14,7 +14,7 @@ summary: Crie uma regra arquitetural personalizada usando linguagem natural para
 
 
 [role="lead"]
-Crie regras personalizadas para verificar seus recursos do FSx for ONTAP no Workload Factory. Descreva as regras em linguagem simples, e o construtor de regras com IA transformará sua solicitação em uma regra validada.
+Crie regras personalizadas para verificar seus recursos do FSx for ONTAP no Workload Factory. Descreva as regras em linguagem simples, e o Workload Factory transformará sua solicitação em uma regra validada.
 
 .Sobre esta tarefa
 O processo de configuração de regras guia você por cada etapa: criação da regra, revisão de como a IA a interpretou e verificação dos resultados antes de agendar revisões periódicas. Você mantém o controle durante todo o processo. O sistema sugere uma regra com base na sua solicitação, mas nada acontece até que você a aprove.
@@ -34,11 +34,16 @@ NOTE: Se o administrador da sua conta desativou os recursos de IA, você verá u
 [[create-a-rule]]
 == Criar uma regra
 
+Descreva a verificação que você deseja para que possa revisar a regra antes de ela ser executada nos seus recursos.
+
 .Passos
 . Faça login no link:https://console.netapp.com["NetApp Console"^].
-. Selecione o menu image:workloads-menu-icon.png["O ícone do menu hambúrguer"] e, em seguida, selecione Cargas de trabalho > Bem arquitetado > Construtor de regras.
+. Selecione o menu image:workloads-menu-icon.png["O ícone do menu hambúrguer"] e, em seguida, selecione Cargas de trabalho > Bem arquitetado > Regras personalizadas.
 +
-Ao abrir o construtor de regras, são exibidos exemplos de prompts para ajudar você a escrever sua regra personalizada. Você pode selecionar *Copiar prompt* para copiar um exemplo de prompt para a caixa de texto da caixa de diálogo de IA.
+Ao abrir Regras personalizadas, você vê exemplos de prompts para ajudar você a escrever sua regra personalizada. Você pode selecionar *Copiar prompt* para copiar um exemplo de prompt para a caixa de texto da caixa de diálogo de IA.
+
++
+Se você abriu as regras personalizadas a partir de uma configuração bem arquitetada, o prompt já está preenchido e não é enviado. Edite o prompt antes de continuar.
 
 . No campo *Criar uma regra*, insira a descrição da sua regra em linguagem natural. Seja o mais específico possível sobre:
 +
@@ -59,7 +64,7 @@ A IA analisa sua solicitação e gera uma definição de regra.
 [[review-the-ai-interpretation]]
 == Revise a interpretação da IA
 
-O construtor de regras exibe:
+A página exibe:
 
 Interpretação analisada:: Como a IA entendeu sua solicitação em linguagem simples.
 Definição de regra:: A regra estruturada, incluindo o tipo de recurso, a lógica da condição e os critérios de avaliação.
@@ -123,7 +128,7 @@ Após validar a sua regra, você pode salvá-la como rascunho ou configurá-la p
 
 
 .Resultado
-Sua regra personalizada foi criada e está listada no catálogo de regras. Se você definir um agendamento, ele verificará seus recursos do FSx for ONTAP na frequência especificada. Se você editar a regra posteriormente, o sistema guiará você pelas mesmas etapas, chat, revisão, aprovação e validação, antes de salvar a versão atualizada.
+Sua regra personalizada foi criada e está listada no catálogo de regras. Se você definir um agendamento, ele verificará seus recursos do FSx for ONTAP na frequência especificada. Se você partiu de uma configuração bem arquitetada, a descrição da regra indicará que ela se baseia nessa configuração. A configuração original não é alterada nem removida. Se você editar a regra posteriormente, o sistema guiará você pelas mesmas etapas, chat, revisão, aprovação e validação, antes de salvar a versão atualizada.
 
 
 

@@ -65,7 +65,7 @@ Selecione um evento de latência na coluna *Gravidade* para abrir o painel de an
 
 A disponibilidade da análise de IA depende da configuração da sua conta. Se a IA gerenciada pela NetApp estiver ativada, você pode executar a análise de IA sem precisar configurar o Bedrock. A análise de IA fica indisponível se o limite de crédito mensal for atingido ou se o seu administrador desativar os recursos de IA.
 
-* *Básico*: Exibe os resultados de uma análise automática. Se estiver vinculado ao sistema de arquivos, exibe um detalhamento dos componentes e mostra qual deles está causando a latência. Se não houver vínculo, você será solicitado a adicionar um.
+* *Básico*: mostra os resultados de uma análise automática. Se estiver vinculado ao sistema de arquivos, mostra um detalhamento dos componentes e indica qual deles está causando o atraso. Se não houver vínculo, você deverá adicionar um. Para volumes de proteção de dados (DP), o detalhamento dos componentes não está disponível.
 +
 Um gráfico interativo de latência das métricas do CloudWatch para o volume afetado é exibido. Ele exibe métricas de leitura ou gravação, dependendo de qual alarme disparou o evento. Você pode escolher diferentes intervalos de tempo e usar um filtro para visualizar todas, leitura, gravação ou operações de metadados.
 
@@ -84,7 +84,7 @@ Para obter instruções detalhadas sobre como usar os gráficos, consulte link:t
 Revise os resultados incluindo:
 
 +
-** Explicação da possível causa raiz
+** Explicação da possível causa raiz, que verifica causas relacionadas ao FlexCache, ao pool de capacidade e ao sistema de arquivos, limites de throughput e IOPS, alto uso de SSD, saturação de gravação e outros volumes que utilizam os mesmos recursos.
 ** Lista de clientes EC2 afetados
 ** Etapas de remediação recomendadas
 
@@ -93,6 +93,22 @@ Revise os resultados incluindo:
 . Para atualizar os resultados, selecione *Executar análise novamente*. Uma nova análise é iniciada para o volume, e o painel é atualizado quando a análise é concluída.
 . Siga os passos recomendados para corrigir o problema de latência.
 . Após efetuar as alterações, verifique a tabela de eventos de latência para confirmar se o problema foi resolvido.
+
+
+
+
+[[track-volumes-for-automatic-analysis]]
+== Monitore os volumes para análise automática
+
+Os volumes monitorados recebem análise automática de IA quando um evento de latência é detectado, permitindo que você revise a causa sem precisar iniciar uma análise.
+
+* Para rastrear volumes, selecione um ou mais volumes e marque-os como rastreados. Para interromper o rastreamento, desmarque-os.
+* Os volumes rastreados são exibidos com um indicador de rastreamento ao lado do indicador de análise por IA. Você pode filtrar a tabela para exibir apenas os volumes rastreados.
+* Os resultados das análises são mantidos por 72 horas, incluindo as análises manuais. Os resultados das análises automáticas exibem um registro de data e hora e aparecem na seção *Análise de IA* do painel direito e na página de análise detalhada.
+* A análise automática é executada novamente apenas quando ocorre um novo evento de latência ou quando se passam 24 horas desde a última análise.
+* Se você executar uma análise manualmente, ela substituirá os resultados atuais.
+* Os volumes rastreados são desmarcados automaticamente após 30 dias.
+* Os e-mails de notificação incluem os resultados de análises automáticas.
 
 
 

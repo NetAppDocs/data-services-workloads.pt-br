@@ -21,7 +21,7 @@ As regras personalizadas permitem que você defina, verifique e aplique seus pr�
 [[overview]]
 == Visão geral
 
-O Construtor de Regras permite criar regras personalizadas usando linguagem simples. Essas regras são verificadas em todos os seus recursos. As regras personalizadas ajudam a aplicar os padrões, limites de risco e requisitos operacionais da sua organização que as regras padrão podem não abranger.
+As regras personalizadas permitem que você crie verificações em linguagem simples. Essas regras são verificadas em todos os seus recursos. As regras personalizadas ajudam você a aplicar os padrões, limites de risco e requisitos operacionais da sua organização que as regras padrão talvez não cubram. Você pode iniciar uma regra personalizada a partir de uma configuração bem arquitetada compatível. A configuração original permanece em vigor, e a nova regra começa como rascunho até que você a agende. Você pode receber uma notificação quando uma regra agendada for concluída.link:manage-custom-rules.html["Gerenciar regras personalizadas"]
 
 
 NOTE: Se o administrador da sua conta desativou os recursos de IA, você não poderá criar novas regras nem editar as regras existentes. Todas as regras já agendadas continuam em execução. link:../admin/manage-genai-features.html["Saiba mais sobre como gerenciar recursos de IA"].
@@ -60,6 +60,7 @@ Link ou agente:: Necessário apenas para regras que precisam se conectar diretam
 * Cada regra verifica apenas um tipo de recurso, mas pode ser aplicada a uma ampla gama de recursos. Por exemplo, uma regra pode avaliar volumes em várias regiões, em todas as regiões ou em várias contas. Para avaliar diferentes tipos de recursos, crie regras separadas.
 * As regras são executadas no máximo uma vez por hora para evitar varreduras excessivas.
 * As regras só podem ler o seu ambiente e não podem fazer alterações.
+* Uma regra personalizada criada a partir de uma configuração bem arquitetada não altera nem descarta essa configuração.
 * Você poderá atualizar essas configurações posteriormente no catálogo de regras.
 
 

@@ -74,6 +74,32 @@ O processo de correção é iniciado. Selecione o menu de configurações da con
 
 
 
+[[customize-a-configuration-as-a-custom-rule]]
+== Personalize uma configuração como uma regra personalizada
+
+Associe uma verificação de arquitetura ao padrão da sua organização para que a recomendação original permaneça disponível.
+
+Se a opção *Personalizar como regra* estiver disponível, você poderá criar uma regra personalizada a partir dessa configuração. O prompt é preenchido automaticamente com base na configuração e não será enviado até que você o envie.
+
+.Passos
+. Faça login no link:https://console.netapp.com["NetApp Console"^].
+. Selecione o menu image:workloads-menu-icon.png["O ícone do menu hambúrguer é usado para navegar até \"Workloads\", o item de menu do Workload Factory"], *Workloads* > *Well-architected* > *FSx for ONTAP*.
+. Selecione a configuração que você deseja ajustar.
+. Se a opção *Personalizar como regra* estiver disponível, selecione-a.
++
+As regras personalizadas são exibidas com um prompt baseado na sua configuração. O prompt não é enviado. Edite o prompt para usar um recurso, limite ou verificação diferente.
+
+. Conclua as etapas para revisar o prompt, validar a regra e salvá-la ou agendá-la. A regra permanece como rascunho até que você a agende.
++
+link:create-custom-rule.html["Crie uma regra personalizada"]
+
+
+
+.Resultado
+A configuração original permanece no painel de controle bem estruturado e não é removida. A descrição da regra explica que ela se baseia nessa configuração. Uma regra personalizada lê apenas o seu ambiente. Para aplicar a recomendação, atualize a configuração no painel de controle.
+
+
+
 [[dismiss-a-configuration-analysis]]
 == Descartar uma análise de configuração
 

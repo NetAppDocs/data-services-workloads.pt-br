@@ -1,7 +1,7 @@
 ---
 sidebar: sidebar 
 permalink: gcnv/improve-configurations.html 
-keywords: improve configurations, optimize configurations, implement best practices, well-architected storage pool, Google Cloud NetApp Volumes, GCNV 
+keywords: improve configurations, optimize configurations, implement best practices, well-architected storage pool, Google Cloud NetApp Volumes 
 summary: O Workload Factory analisa as configurações do Google Cloud NetApp Volumes, fornecendo insights e recomendações para ajudar você a alcançar a excelência operacional. 
 ---
 = Implemente configurações bem arquitetadas do Google Cloud NetApp Volumes
@@ -42,6 +42,7 @@ Você pode visualizar as recomendações para problemas de configuração após 
 .Passos
 . Faça login no link:https://console.netapp.com/home["NetApp Console"^].
 . No menu NetApp Console, selecione *Workloads* e depois *Well-architected*.
+. Opcional: use os filtros *Projetos*, *Credenciais* e *Regiões* para delimitar o painel.
 . No painel de controle Well-architected, selecione *Visualizar* para qualquer configuração.
 +
 Opcionalmente, faça o download de um arquivo CSV com as recomendações para todas as configurações.

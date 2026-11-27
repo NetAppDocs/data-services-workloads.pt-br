@@ -319,3 +319,10 @@ Ao registrar o Oracle Database no SUSE Linux Enterprise Server 12, o Workload Fa
 === Permissões de operador necessárias
 
 A NetApp Workload Factory para EDA requer permissões de Operator para funcionar corretamente.
+
+
+
+[[latency-breakdown-for-dp-volumes]]
+=== Detalhamento da latência para volumes DP
+
+A análise detalhada dos componentes na análise básica de latência não está disponível para volumes de proteção de dados (DP).

@@ -33,7 +33,7 @@ Após a conclusão da análise diária, as configurações aparecem como "otimiz
 
 Você pode descartar a análise de configurações que não se aplicam aos seus ambientes. Isso evita alertas desnecessários e resultados de otimização imprecisos.
 
-Você também pode criar regras personalizadas em linguagem simples para validar seus ambientes em relação aos padrões da sua organização e às melhores práticas da NetApp. Teste as regras com uma simulação e, em seguida, agende a execução delas em todos os seus ambientes. link:learn-custom-rules.html["Saiba mais sobre regras personalizadas"^].
+Você também pode criar regras personalizadas em linguagem simples para validar seus ambientes em relação aos padrões da sua organização e às melhores práticas da NetApp. Você pode iniciar uma regra a partir de uma configuração bem arquitetada compatível ou escrever seu próprio prompt. Teste as regras com uma execução de teste e, em seguida, agende-as para execução em todos os seus ambientes. link:learn-custom-rules.html["Saiba mais sobre regras personalizadas"^].
 
 
 
@@ -110,17 +110,9 @@ Aumente o limite de capacidade de arquivos para evitar atingir o limite de capac
 +
 A NetApp Workload Factory recomenda conectar os hosts ao nó de failover para manter a conectividade e evitar interrupções durante failovers.
 
-* *Política de snapshots do SAP HANA*
+* *Política de instantâneo do banco de dados*
 +
-Defina a política de snapshot como "None" para os volumes SAP HANA a fim de reduzir os custos de storage e melhorar o desempenho dos dados ativos do banco de dados.
-
-* *Política de Snapshot do MySQL*
-+
-Defina a política de Snapshot como "None" para os volumes do MySQL a fim de reduzir os custos de storage e melhorar o desempenho dos dados ativos do banco de dados.
-
-* *Política de Snapshot do PostgreSQL*
-+
-Defina a política de Snapshot como "None" para os volumes do PostgreSQL, para reduzir os custos de storage e melhorar o desempenho dos dados ativos do banco de dados.
+Defina a política de snapshot como "None" para os volumes do SAP HANA, do MySQL e do PostgreSQL para reduzir os custos de storage e melhorar o desempenho dos dados ativos do banco de dados.
 
 
 
@@ -142,10 +134,6 @@ Volumes que servem dados de aplicativos usando iSCSI não devem permitir acesso 
 * *Lacuna na detecção ARP/AI em vários dispositivos*
 +
 O ARP/AI oferece cobertura de proteção completa quando um volume possui apenas um dispositivo de bloco conectado a ele. Se um volume tiver vários dispositivos de bloco conectados, o Workload Factory move os dispositivos de bloco para novos volumes, de forma que cada volume tenha apenas um dispositivo de bloco.
-
-* *CHAP bidirecional para backends iSCSI do Kubernetes*
-+
-Use a autenticação CHAP bidirecional para os backends iSCSI do Trident para garantir que o iniciador iSCSI e o alvo iSCSI sejam autenticados mutuamente. Isso impede que hosts não autorizados estabeleçam sessões iSCSI com a VM de storage.
 
 * *Desative `showmount` na VM de storage do aplicativo*
 +
@@ -196,10 +184,6 @@ Configure o thin provisioning para volumes do Amazon FSx for NetApp ONTAP que ho
 +
 Configure os sistemas de arquivos Amazon FSx for NetApp ONTAP com as configurações necessárias de conectividade do AWS Transform MGN (MGN) e autenticação de API antes de usá-los com o AWS MGN.
 
-* *VM de storage dedicada do Kubernetes*
-+
-Use uma VM de storage dedicada para cargas de trabalho do Kubernetes. Manter o storage do Kubernetes separado facilita o gerenciamento, simplifica a configuração de políticas e ajuda a garantir configurações de storage consistentes.
-
 * *Associe o sistema operacional do igroup ao host*
 +
 Faça corresponder o sistema operacional do grupo de iniciadores (igroup) ao sistema operacional do host para evitar problemas de E/S ou de desempenho.
@@ -215,7 +199,7 @@ A otimização de custos ajuda você a obter o máximo valor para o seu negócio
 
 * *Tierização de dados frios*
 +
-Habilite o tiering de dados frios para reduzir a utilização da camada de storage SSD. Aplique uma política de tiering a cada volume com foco em storage. Para volumes de banco de dados, habilite o tiering de dados frios quando apropriado. O FSx for ONTAP verifica continuamente os dados em busca de dados frios e os move para a camada de pool de capacidade sem interrupção.
+Habilite o armazenamento em camadas de dados frios para reduzir a utilização da camada de storage SSD. Aplique uma política de armazenamento em camadas a cada volume voltado ao storage geral de dados. Para volumes de banco de dados que não sejam volumes primários do SAP HANA, habilite o armazenamento em camadas de dados frios quando apropriado. O FSx for ONTAP verifica continuamente os dados em busca de dados frios e os move para a camada do pool de capacidade sem interrupção.
 
 * *Eficiências de storage*
 +
@@ -239,7 +223,11 @@ O excesso de capacidade de SSD gera custos desnecessários. Reduza a camada de S
 
 * *Volumes NAS inativos*
 +
-Após 31 dias sem uso de um volume NAS, arquive ou exclua o volume NAS não utilizado para reduzir custos.
+Após um volume NAS ficar 31 dias sem uso, arquive os dados na camada do pool de capacidade ou exclua o volume NAS não utilizado para reduzir custos.
+
+* *Limpeza de clones*
++
+Exclua quaisquer clones de volume com mais de 30 dias para otimizar o uso do storage e reduzir custos.
 
 * *Limpeza de clones*
 +

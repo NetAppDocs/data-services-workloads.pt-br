@@ -322,6 +322,8 @@ sidebar:
       url: "/gcnv/add-credentials.html"
     - title: Veja os pools de storage do Google Cloud NetApp Volumes
       url: "/gcnv/view-storage-pools.html"
+    - title: Excluir um pool de storage do Google Cloud NetApp Volumes
+      url: "/gcnv/delete-storage-pool.html"
     - title: Análise de configuração para o Google Cloud NetApp Volumes
       url: "/gcnv/configuration-analysis.html"
     - title: Melhore as configurações do pool de storage
