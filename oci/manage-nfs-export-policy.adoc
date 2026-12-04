@@ -1,0 +1,57 @@
+---
+sidebar: sidebar 
+permalink: oci/manage-nfs-export-policy.html 
+keywords: nfs, add export policy rule, export policy rule, export policy rules, export policy, change export policy, update export policy, modify export policy, oci nss volume, oci nss, oracle cloud infrastructure 
+summary: Gerencie a política de exportação NFS para um volume do OCI NetApp Storage Service que usa NFSv3 ou NFSv4.1 no NetApp Workload Factory. 
+---
+= Gerencie a política de exportação de NFS para um volume do OCI NetApp Storage Service no NetApp Workload Factory
+:allow-uri-read: 
+:icons: font
+:imagesdir: ../media/
+
+
+[role="lead"]
+Gerencie a política de exportação NFS para um volume do Oracle Cloud Infrastructure NetApp Storage Service (OCI NSS) que usa NFSv3 ou NFSv4.1 no NetApp Workload Factory para controlar quais clientes podem acessar o volume e que tipo de acesso eles têm.
+
+.Sobre esta tarefa
+Gerenciar a política de exportação de um volume envolve adicionar regras de política de exportação que detalham as especificações do cliente, o controle de acesso, o acesso de superusuário e a versão de NFS. Você pode adicionar mais de uma regra de política de exportação e priorizá-las.
+
+.Antes de começar
+* Você precisa link:add-credentials-oci.html["Conceda credenciais com a política de permissão _operações e remediação_"^] estar no Workload Factory.
+* Para gerenciar a política de exportação NFS, você deve associar um link link:create-link.html["Aprenda como associar um link existente ou criar e associar um novo link"^]. Após a associação do link, volte a esta tarefa.
+* Determine as especificações do cliente para as regras da política de exportação. Os valores válidos para a especificação do cliente são os seguintes:
++
+** Endereços IP
+** Endereços IP com máscaras de sub-rede
+** Endereços IP com máscara de rede
+** Um nome de netgroup precedido pelo caractere "@"
+** Um nome de domínio precedido por um ponto "."
+** Nomes de host
+
+
+
+
+.Passos
+. Faça login no link:https://console.netapp.com["NetApp Console"^].
+. Selecione o menu image:workloads-menu-icon.png["O ícone do menu hambúrguer é usado para navegar até \"Workloads\", o item de menu do Workload Factory"], *Cargas de trabalho* > *Explorador de volumes* > *OCI NetApp Storage Service*.
+. Selecione o menu de ações do volume cuja política de exportação NFS você deseja alterar.
+. Selecione *Ações avançadas* e, em seguida, *Gerenciar política de exportação de NFS*.
+. Na página Gerenciar política de exportação NFS, forneça as seguintes informações:
++
+.. *Controle de acesso*: selecione *Política de exportação personalizada* ou *Política de exportação existente*.
++
+Alternativamente, você pode selecionar *Sem acesso ao volume*.
+
+.. *Nome da política de exportação*: opcionalmente, insira um nome para a política de exportação.
+.. *Adicionar regra de política de exportação*: forneça os seguintes detalhes e classifique as regras, começando com a nº 1 como a regra de maior prioridade:
++
+... *Especificação do cliente*: separe os valores múltiplos com vírgulas.
+... *Controle de acesso*: selecione *Leitura/Gravação*, *Somente leitura* ou *Sem acesso* no menu suspenso.
+... *Acesso de superusuário*: selecione *Sim* ou *Não*.
+... *versão de NFS*: selecione *Todas*, *NFSv3* ou *NFSv4*.
+
+
+
+
+. Selecione *Aplicar*.
+

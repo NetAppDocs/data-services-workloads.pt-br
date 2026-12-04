@@ -1,0 +1,50 @@
+---
+sidebar: sidebar 
+permalink: oci/create-storage-vm.html 
+keywords: create storage VM, create svm, storage vm, svm, oci nss, oracle cloud infrastructure, storage pool 
+summary: 'Crie uma máquina virtual de storage (SVM) para um pool de storage do Oracle Cloud Infrastructure NetApp Storage Service para fornecer serviços de storage e dados para suas cargas de trabalho no NetApp Workload Factory.' 
+---
+= Crie uma VM de armazenamento para um pool de storage do OCI NetApp Storage Service
+:allow-uri-read: 
+:icons: font
+:imagesdir: ../media/
+
+
+[role="lead"]
+Crie uma máquina virtual de storage (SVM) para um pool de storage do Oracle Cloud Infrastructure NetApp Storage Service (OCI NSS) para dar às suas cargas de trabalho acesso virtual aos serviços de storage e de dados no NetApp Workload Factory.
+
+.Sobre esta tarefa
+As VMs de armazenamento são servidores de arquivos isolados que você pode usar para acessar os dados de cada carga de trabalho no Workload Factory Storage. Cada VM de armazenamento possui suas próprias credenciais administrativas e endpoints para administrar e acessar os dados.
+
+Os clientes e as estações de trabalho acessam os dados no OCI NSS montando um volume, compartilhamento CIFS/SMB ou LUN iSCSI hospedados por uma VM de storage por meio do endpoint da VM de storage (endereço IP).
+
+.Antes de começar
+* Você deve link:add-credentials-oci.html["conceder credenciais com a política de permissão de _criação e exclusão_"^] no Workload Factory para concluir esta tarefa.
+
+
+
+
+[[create-a-storage-vm]]
+== Criar uma máquina virtual de armazenamento
+
+Você pode criar uma VM de storage no console do Workload Factory. Você também pode usar a API REST disponível no Codebox para automatizar a criação de VM de storage. link:../admin/use-codebox.html#how-to-use-codebox["Aprenda a usar o Codebox para automação"^].
+
+.Passos
+. Faça login no link:https://console.netapp.com["NetApp Console"^].
+. Selecione o menu image:workloads-menu-icon.png["O ícone do menu hambúrguer é usado para navegar até \"Workloads\", o item de menu do Workload Factory"], *Cargas de trabalho* > *Armazenamento* > *OCI NetApp Storage Service*.
+. Selecione o menu de ações do pool de storage para o qual deseja criar uma VM de storage e, em seguida, selecione *Gerenciar*.
+. Em Máquinas Virtuais de Armazenamento, selecione *Criar máquina virtual de armazenamento*.
+. Na página Criar VM de armazenamento, em Configuração da VM de armazenamento, forneça as seguintes informações:
++
+.. *Nome*: insira um nome para a VM de storage.
+.. *Compartimento*: selecione o ID do compartimento no qual deseja criar a VM de storage.
+.. *Etiquetas*: opcionalmente, adicione até 10 etiquetas à máquina virtual de armazenamento.
+
+
+. Selecione *Criar*.
+
+
+.Informações relacionadas
+* link:manage-system-settings.html["Gerenciar as configurações do sistema do OCI NetApp Storage Service"]
+* link:permissions-oci.html["Referência de permissões para o OCI NetApp Storage Service"]
+

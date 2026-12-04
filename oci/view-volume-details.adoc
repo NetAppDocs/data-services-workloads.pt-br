@@ -1,0 +1,40 @@
+---
+sidebar: sidebar 
+permalink: oci/view-volume-details.html 
+keywords: view volumes, volume details, volumes explorer, oci nss volume, oci nss, oracle cloud infrastructure 
+summary: Visualize os volumes nos seus pools de storage do OCI NetApp Storage Service e os respectivos detalhes no explorador de volumes do NetApp Workload Factory. 
+---
+= Visualize os detalhes do volume do OCI NetApp Storage Service na NetApp Workload Factory
+:allow-uri-read: 
+:icons: font
+:imagesdir: ../media/
+
+
+[role="lead"]
+Visualize os volumes nos seus pools de storage do Oracle Cloud Infrastructure NetApp Storage Service (OCI NSS) e os respectivos detalhes no NetApp Workload Factory para verificar como cada volume está configurado.
+
+.Antes de começar
+Você precisa link:add-credentials-oci.html["conceder credenciais com a política de permissão _visualizar, planejar e analisar_"^]estar no Workload Factory.
+
+.Passos
+. Faça login no link:https://console.netapp.com["NetApp Console"^].
+. Selecione o menu image:workloads-menu-icon.png["O ícone do menu hambúrguer é usado para navegar até \"Workloads\", o item de menu do Workload Factory"], *Workloads* > *Volumes explorer*.
+. Analise a tabela de volumes, que mostra detalhes como o nome do volume, o pool de storage, a VM de storage, o protocolo e a capacidade.
+. Selecione o menu de ações para o volume, depois *Ações básicas* e, em seguida, *Exibir detalhes do volume*.
++
+Os detalhes do volume incluem as seguintes seções:
+
++
+** Detalhes gerais
+** Distribuição
+** Consumo
+** Acesso
+** Proteção
+
+
+
+
+.Informações relacionadas
+* link:manage-volume-capacity.html["Gerenciar capacidade de volume"]
+* link:manage-volume-settings.html["Gerenciar configurações de volume do OCI NSS"]
+

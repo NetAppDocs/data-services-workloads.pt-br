@@ -1,0 +1,38 @@
+---
+sidebar: sidebar 
+permalink: oci/manage-system-settings.html 
+keywords: manage tags, storage pool tags, create tags, edit tags, oci nss, oracle cloud infrastructure 
+summary: Gerencie as tags do pool de storage de um sistema OCI NetApp Storage Service na NetApp Workload Factory. 
+---
+= Gerencie as configurações do sistema do serviço de storage OCI NetApp no NetApp Workload Factory
+:allow-uri-read: 
+:icons: font
+:imagesdir: ../media/
+
+
+[role="lead"]
+Gerencie as configurações de um sistema Oracle Cloud Infrastructure NetApp Storage Service (OCI NSS) no NetApp Workload Factory para manter seus recursos organizados com tags.
+
+
+
+[[manage-oci-nss-storage-pool-tags]]
+== Gerenciar tags do pool de storage do OCI NSS
+
+As tags ajudam a categorizar seus recursos. Você pode adicionar, editar e remover tags de um pool de storage a qualquer momento no NetApp Workload Factory.
+
+.Antes de começar
+Você deve link:add-credentials-oci.html["Conceda credenciais com a política de permissão _operações e remediação_"^] no Workload Factory para concluir esta tarefa.
+
+.Passos
+. Faça login no link:https://console.netapp.com["NetApp Console"^].
+. Selecione o menu image:workloads-menu-icon.png["O ícone do menu hambúrguer é usado para navegar até \"Workloads\", o item de menu do Workload Factory"], *Cargas de trabalho* > *Armazenamento*.
+. Selecione *OCI NetApp Storage Service* > *Inventory*.
+. No *Inventário*, selecione o menu de opções do pool de storage que deseja atualizar e, em seguida, selecione *Gerenciar tags do pool de storage*.
+. Na caixa de diálogo *Manage storage pool tags*, adicione, edite ou remova tags conforme necessário.
+. Selecione *Aplicar*.
+
+
+.Informações relacionadas
+* link:create-link.html["Conecte-se a um sistema OCI NSS com um link"]
+* link:../admin/learn-agent.html["Saiba mais sobre os agentes de IA no Workload Factory"]
+

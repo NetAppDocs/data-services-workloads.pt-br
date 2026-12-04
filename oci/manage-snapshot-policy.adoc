@@ -1,0 +1,57 @@
+---
+sidebar: sidebar 
+permalink: oci/manage-snapshot-policy.html 
+keywords: assign snapshot policy, change snapshot policy, remove snapshot policy, snapshot policies, snapshot schedule, oci nss volume, oci nss, oracle cloud infrastructure 
+summary: Atribua uma política de Snapshot a um volume do OCI NetApp Storage Service ou remova uma no o NetApp Workload Factory para que o sistema crie Snapshots agendados do volume. 
+---
+= Gerencie políticas de Snapshot para volumes do OCI NetApp Storage Service
+:allow-uri-read: 
+:icons: font
+:imagesdir: ../media/
+
+
+[role="lead"]
+Atribua uma política de snapshot a um volume do Oracle Cloud Infrastructure NetApp Storage Service (OCI NSS) no NetApp Workload Factory para criar snapshots agendados desse volume. Uma política de snapshot define como o sistema cria snapshots para um volume.
+
+As políticas de Snapshot para volumes em um pool de storage do OCI NSS são gerenciadas no nível da VM de storage.
+
+
+
+[[assign-a-snapshot-policy-to-a-volume]]
+== Atribua uma política do Snapshot a um volume
+
+Você pode atribuir uma política do Snapshot a um único volume para criar Snapshots agendados para esse volume.
+
+.Antes de começar
+* Você precisa link:add-credentials-oci.html["Conceda credenciais com a política de permissão _operações e remediação_"^] estar no Workload Factory.
+* Você precisa associar um link para atribuir uma política de Snapshot. link:create-link.html["Aprenda como associar um link existente ou criar e associar um novo link"^]. Depois de associar o link, retorne a esta tarefa.
+
+
+[[assign-snapshot-policy]]
+.Passos
+. Faça login no link:https://console.netapp.com["NetApp Console"^].
+. Selecione o menu image:workloads-menu-icon.png["O ícone do menu hambúrguer é usado para navegar até \"Workloads\", o item de menu do Workload Factory"], *Cargas de trabalho* > *Explorador de volumes* > *OCI NetApp Storage Service*.
+. Selecione o menu de ações do volume ao qual você deseja atribuir uma política de Snapshot.
+. Selecione *Ações avançadas* e, em seguida, selecione *Atribuir política de Snapshot*.
+. Na caixa de diálogo Atribuir política de Snapshot, selecione a política de Snapshot a ser atribuída ao volume e revise o agendamento da política.
+. Selecione *Atribuir*.
+
+
+.Resultado
+A política do Snapshot é atribuída ao volume.
+
+
+
+[[remove-a-snapshot-policy-from-a-volume]]
+== Remover uma política do Snapshot de um volume
+
+Remova uma política de snapshot de um volume quando você não quiser mais snapshots agendados desse volume.
+
+.Passos
+. Siga as etapas para <<assign-snapshot-policy,atribuir uma política de Snapshot a um volume>> até abrir a caixa de diálogo Assign snapshot policy.
+. Na caixa de diálogo Assign snapshot policy, selecione *None* para remover a política do Snapshot.
+. Selecione *Atribuir*.
+
+
+.Resultado
+A política do Snapshot é removida do volume.

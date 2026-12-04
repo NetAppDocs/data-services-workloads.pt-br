@@ -1,0 +1,29 @@
+---
+sidebar: sidebar 
+permalink: oci/access-data.html 
+keywords: access data, mount point, mount command, mount volumes, mount clients, nfs, smb, cifs, oci nss, oracle cloud infrastructure 
+summary: Obtenha o comando de montagem para volumes do OCI NetApp Storage Service no NetApp Workload Factory, para que você possa montar os volumes em clientes NFS e SMB/CIFS. 
+---
+= Acesse os dados do volume do seu OCI NetApp Storage Service
+:allow-uri-read: 
+:icons: font
+:imagesdir: ../media/
+
+
+[role="lead"]
+Obtenha o comando de montagem para um volume do Oracle Cloud Infrastructure NetApp Storage Service (OCI NSS) no NetApp Workload Factory para que você possa montar o volume em clientes NFS ou como um compartilhamento CIFS.
+
+
+
+[[get-the-mount-command-for-a-volume]]
+== Obtenha o comando de montagem para um volume
+
+Obtenha o comando de montagem de um volume para montá-lo como um compartilhamento SMB/CIFS ou em um cliente NFS.
+
+.Passos
+. Faça login no link:https://console.netapp.com["NetApp Console"^].
+. Selecione o menu image:workloads-menu-icon.png["O ícone do menu hambúrguer é usado para navegar até \"Workloads\", o item de menu do Workload Factory"], *Workloads* > *Volumes explorer*.
+. Selecione o menu de ações do volume, depois *Ações básicas* e depois *Exibir comando de montagem*.
+. Na caixa de diálogo do comando Montar, selecione *Copiar* para copiar o comando do ponto de montagem NFS ou do compartilhamento CIFS. Você deverá inserir o comando copiado no seu terminal.
+. Selecione *Fechar*.
+

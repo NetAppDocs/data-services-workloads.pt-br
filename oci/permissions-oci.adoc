@@ -2,7 +2,7 @@
 sidebar: sidebar 
 permalink: oci/permissions-oci.html 
 keywords: Oracle Cloud Infrastructure NetApp Storage Service,oci nss, permissions, actions 
-summary: Para usar os recursos e serviços do NetApp Workload Factory, você precisará fornecer permissões para que o Workload Factory possa executar operações em seu ambiente de nuvem. 
+summary: Analise as permissões do Oracle Cloud Infrastructure NetApp Storage Service e as políticas de IAM entre locatários que o NetApp Workload Factory precisa para acessar recursos em seu locatário do OCI. 
 ---
 = Permissões do OCI NetApp Storage Service para a NetApp Workload Factory
 :hardbreaks:
@@ -14,14 +14,14 @@ summary: Para usar os recursos e serviços do NetApp Workload Factory, você pre
 
 
 [role="lead"]
-Analise as permissões necessárias para gerenciar recursos do Oracle Cloud Infrastructure NetApp Storage Service (OCI NSS) com o NetApp Workload Factory.
+Analise as políticas e permissões do IAM que NetApp Workload Factory exige para gerenciar os recursos do Oracle Cloud Infrastructure NetApp Storage Service (OCI NSS) em sua tenancy. Use essas informações para criar a política entre tenancies que concede ao Workload Factory acesso.
 
 
 
 [[how-workload-factory-uses-oci-netapp-storage-service-permissions]]
 == Como o Workload Factory usa as permissões do OCI NetApp Storage Service
 
-Ao criar uma política entre locações que admite a identidade do Workload Factory em sua locação, o Workload Factory chama as APIs do OCI como essa identidade da NetApp, e o OCI verifica cada solicitação em relação às permissões que você concedeu.
+Ao criar uma política entre locações que admite a identidade do Workload Factory em sua locação, o Workload Factory chama as APIs da OCI como essa identidade NetApp. A OCI verifica cada solicitação em relação às permissões que você concedeu.
 
 Você não compartilha senhas de usuários nem chaves de API. O acesso só existe enquanto sua política estiver em vigor.
 
@@ -30,7 +30,7 @@ Você não compartilha senhas de usuários nem chaves de API. O acesso só exist
 [[cross-tenancy-trust]]
 == Confiança entre tenancies
 
-A NetApp opera o `workload-factory-OCI-SN` grupo em um tenancy OCI de propriedade da NetApp. Você estabelece uma política entre tenancies no compartimento raiz do tenancy que concede a esse grupo um conjunto restrito e explícito de permissões no seu tenancy. Cada chamada de API OCI é avaliada em relação a esse contrato por solicitação; você pode auditá-lo e revogá-lo a qualquer momento.
+NetApp opera o `workload-factory-OCI-SN` grupo em uma tenancy do OCI de propriedade da NetApp. Você estabelece uma política entre tenancies no compartimento raiz da tenancy que concede a esse grupo um conjunto restrito e explícito de permissões na sua tenancy. O OCI avalia cada chamada de API em relação a essa política. Você pode auditar e revogar a política a qualquer momento.
 
 
 
@@ -39,7 +39,7 @@ A NetApp opera o `workload-factory-OCI-SN` grupo em um tenancy OCI de propriedad
 
 A tenancy padrão do OCI NSS é o compartimento raiz da sua tenancy do OCI.
 
-Opcionalmente, quando você exigir o princípio do menor privilégio, pode substituir in tenancy por in compartment <name> em cada linha.
+Opcionalmente, para garantir o princípio do menor privilégio, substitua "in tenancy" por "in compartment <name>" em cada linha da política.
 
 
 
@@ -48,11 +48,12 @@ Opcionalmente, quando você exigir o princípio do menor privilégio, pode subst
 
 O Workload Factory acessa sua tenancy do Oracle Cloud Infrastructure (OCI) somente depois que você adiciona uma política entre tenancies que admite o serviço Workload Factory.
 
-Crie essa política no compartimento raiz da sua tenancy. A política lista as permissões exatas que o Workload Factory pode usar. Cada solicitação de API é verificada em relação a ela. Você pode revisar a política na OCI Console e revogá-la a qualquer momento para interromper o acesso.
+Crie essa política no compartimento raiz da sua tenancy. A política lista as permissões exatas que o Workload Factory pode usar, e o OCI verifica cada solicitação de API em relação a ela. Você pode revisar a política no OCI Console e revogá-la a qualquer momento para interromper o acesso.
 
-A seguinte política de permissões está disponível.
+As seguintes políticas de permissão estão disponíveis:
 
 * *Visualize, planeje e analise*: visualize os recursos do OCI NetApp Storage Service, saiba mais sobre a integridade do sistema, obtenha uma análise bem arquitetada para seus sistemas e explore oportunidades de economia.
+* *Operações e correções*: execute tarefas operacionais, como ajustar a capacidade do sistema de storage e corrigir problemas nas configurações do seu sistema de storage.
 
 
 Veja as políticas necessárias:
@@ -83,4 +84,50 @@ Admit group NetAppOpsWF of tenancy NetAppWF to read netapp-work-request in tenan
 ----
 --
 =====
+====
+Analise cada permissão, sua finalidade e a política de permissões que a inclui.
+
+.Tabela de permissões para o OCI NetApp Storage Service
+[%collapsible]
+====
+[cols="2, 2, 1"]
+|===
+| Propósito | Permissão | Política de permissões 
+
+
+| Ver detalhes da tenancy | inspecionar tenancies | Visualize, planeje e analise 
+
+
+| Ver compartimentos | ler compartimentos | Visualize, planeje e analise 
+
+
+| Visualizar instâncias de computação | ler instance-family | Visualize, planeje e analise 
+
+
+| Visualizar métricas para recursos de storage | métricas de leitura | Visualize, planeje e analise 
+
+
+| Leia o conteúdo do log | ler conteúdo do log | Visualize, planeje e analise 
+
+
+| Use recursos de rede | use virtual-network-family | Visualize, planeje e analise 
+
+
+| Visualizar recursos de storage de arquivos | ler família de arquivos | Visualize, planeje e analise 
+
+
+| Gerenciar a função de link | gerenciar família de funções | Visualize, planeje e analise 
+
+
+| Visualizar grupos de logs | ler grupos de logs | Visualize, planeje e analise 
+
+
+| Visualizar pools de storage | ler netapp-storage-pool | Visualize, planeje e analise 
+
+
+| Visualizar VMs de storage | ler netapp-svm | Visualize, planeje e analise 
+
+
+| Ver solicitações de trabalho | ler netapp-work-request | Visualize, planeje e analise 
+|===
 ====

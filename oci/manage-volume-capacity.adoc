@@ -1,0 +1,71 @@
+---
+sidebar: sidebar 
+permalink: oci/manage-volume-capacity.html 
+keywords: volume size, adjust volume capacity, volume autogrow, set volume autogrow, manage volume capacity, oci nss volume, oci nss, oracle cloud infrastructure 
+summary: Ajuste manualmente o tamanho do volume do OCI NetApp Storage Service ou ative o volume com crescimento automático no NetApp Workload Factory. 
+---
+= Gerencie a capacidade do volume do OCI NetApp Storage Service no NetApp Workload Factory
+:allow-uri-read: 
+:icons: font
+:imagesdir: ../media/
+
+
+[role="lead"]
+Ajuste a capacidade do volume do Oracle Cloud Infrastructure NetApp Storage Service (OCI NSS) no NetApp Workload Factory conforme suas necessidades mudam. Aumente ou diminua o tamanho do volume manualmente, ou ative o volume com crescimento automático para que o Workload Factory gerencie a capacidade para você.
+
+
+
+[[set-volume-autogrow]]
+== Defina o volume com crescimento automático
+
+Ative o volume com crescimento automático para permitir que o NetApp Workload Factory gerencie a capacidade do volume para você. Você pode desativá-lo a qualquer momento.
+
+
+NOTE: O volume com crescimento automático não é compatível com volumes iSCSI.
+
+.Antes de começar
+* Você precisa link:add-credentials-oci.html["Conceda credenciais com a política de permissão _operações e remediação_"^] estar no Workload Factory.
+* Para ativar o volume com crescimento automático, você precisa associar um link. link:create-link.html["Aprenda como associar um link existente ou criar e associar um novo link"^]. Depois de associar o link, retorne a esta tarefa.
+
+
+.Passos
+. Faça login no link:https://console.netapp.com["NetApp Console"^].
+. Selecione o menu image:workloads-menu-icon.png["O ícone do menu hambúrguer é usado para navegar até \"Workloads\", o item de menu do Workload Factory"], *Workloads* > *Volumes explorer*.
+. Selecione o menu de ações do volume que você deseja modificar.
+. Selecione *Ações básicas* e em seguida *Definir volume com crescimento automático*.
+. Na caixa de diálogo Set autogrow, ative o volume com crescimento automático para expandir automaticamente a capacidade do volume até que ele atinja o tamanho máximo. Esse recurso acomoda o aumento do uso de dados, garantindo operações ininterruptas.
++
+Especifique o tamanho máximo de crescimento do volume e a unidade. O tamanho máximo de crescimento não pode ser menor que o tamanho do volume atual.
+
+. Selecione *Aplicar*.
+
+
+
+
+[[adjust-volume-capacity-manually]]
+== Ajuste a capacidade de volume manualmente
+
+Você pode ajustar a capacidade do volume aumentando ou diminuindo o tamanho provisionado de um volume.
+
+Para um LUN iSCSI, aumentar o tamanho do volume também aumenta o tamanho do LUN do host. Após aumentar a capacidade do volume, siga o procedimento fornecido pelo sistema operacional do host para descobrir o novo tamanho do LUN e expandir o sistema de arquivos do LUN.
+
+A redução do tamanho do volume é suportada apenas para volumes NFS e SMB/CIFS.
+
+.Antes de começar
+* Você precisa link:add-credentials-oci.html["Conceda credenciais com a política de permissão _operações e remediação_"^] estar no Workload Factory.
+* Para ajustar a capacidade do volume, você precisa associar um link. link:create-link.html["Aprenda como associar um link existente ou criar e associar um novo link"^]. Depois de associar o link, retorne a esta tarefa.
+
+
+.Passos
+. Faça login no link:https://console.netapp.com["NetApp Console"^].
+. Selecione o menu image:workloads-menu-icon.png["O ícone do menu hambúrguer é usado para navegar até \"Workloads\", o item de menu do Workload Factory"], *Workloads* > *Volumes explorer*.
+. Selecione o menu de ações do volume que você deseja modificar.
+. Selecione *Ações básicas* e depois *Ajustar capacidade do volume*.
+. Na caixa de diálogo Ajustar capacidade do volume, defina a *Capacidade provisionada* e a unidade.
+. Selecione *Ajustar* para aplicar as alterações.
+
+
+.Informações relacionadas
+* link:manage-storage-pool-capacity.html["Gerenciar a capacidade do pool de storage e os inodes do OCI NSS"]
+* link:manage-volume-settings.html["Gerenciar configurações de volume do OCI NSS"]
+

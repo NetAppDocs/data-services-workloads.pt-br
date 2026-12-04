@@ -1,0 +1,79 @@
+---
+sidebar: sidebar 
+permalink: oci/manage-storage-pool-capacity.html 
+keywords: adjust capacity, adjust ssd capacity, increase storage pool capacity, decrease storage pool capacity, automatic capacity management, inodes, automatic inode management, oci nss, oracle cloud infrastructure 
+summary: Ajuste a capacidade de storage SSD de um pool de storage do Oracle Cloud Infrastructure NetApp Storage Service e habilite o gerenciamento automático de inode no NetApp Workload Factory. 
+---
+= Gerencie a capacidade do pool de storage OCI NSS e os inodes na NetApp Workload Factory
+:allow-uri-read: 
+:icons: font
+:imagesdir: ../media/
+
+
+[role="lead"]
+Ajuste a capacidade de storage em SSD de um pool de storage do Oracle Cloud Infrastructure NetApp Storage Service (OCI NSS) no NetApp Workload Factory para atender às necessidades de cargas de trabalho com diferentes conjuntos de trabalho ativos. Aumente a capacidade quando o uso exceder seu limite ou reduza-a para economizar dinheiro quando você não precisar dos conjuntos de trabalho. Você também pode habilitar o gerenciamento automático de inodes para aumentar o número de inodes por volume até o limite permitido.
+
+
+
+[[adjust-storage-pool-capacity-manually]]
+== Ajuste manualmente a capacidade do pool de storage
+
+Com a capacidade elástica do pool de storage, você pode ajustar dinamicamente a capacidade dos seus pools de storage para atender às necessidades das suas cargas de trabalho.
+
+.Antes de começar
+* Você deve link:add-credentials-oci.html["Conceda credenciais com a política de permissão _operações e remediação_"^] no Workload Factory para concluir esta tarefa.
+
+
+.Passos
+. Faça login no link:https://console.netapp.com["NetApp Console"^].
+. Selecione o menu image:workloads-menu-icon.png["O ícone do menu hambúrguer é usado para navegar até \"Workloads\", o item de menu do Workload Factory"], *Cargas de trabalho* > *Armazenamento* > *OCI NetApp Storage Service*.
+. Selecione o menu de ações do pool de storage para o qual deseja ajustar a capacidade e, em seguida, selecione *Manage*.
+. Em Informações e configurações, passe o cursor sobre a linha *Distribuição de capacidade* e selecione o ícone de lápis.
+. Na caixa de diálogo *Ajustar capacidade do SSD*, insira um número para *Capacidade provisionada*.
+. Selecione a unidade da capacidade provisionada.
+. Selecione *Aplicar*.
+
+
+.Resultado
+A capacidade de SSD do pool de storage foi ajustada para o novo valor.
+
+
+
+[[enable-inode-management]]
+== Habilitar gerenciamento de inodes
+
+Habilite o gerenciamento automático de inodes para aumentar o número de inodes (arquivos) por volume até o limite permitido.
+
+Apenas uma conta pode gerenciar esses recursos.
+
+.Sobre esta tarefa
+O Workload Factory verifica o pool de storage OCI NSS a cada 30 minutos para verificar os inodes de volume disponíveis e checar se é necessário adicionar inodes incrementais. A contagem aumenta com base nos limites de gerenciamento automático de inodes.
+
+.Antes de começar
+Considere o seguinte antes de começar:
+
+* Você deve link:add-credentials-oci.html["Conceda credenciais com a política de permissão _operações e remediação_"^] no Workload Factory para concluir esta tarefa.
+* Para gerenciar inodes de volume automaticamente, você deve associar um link. link:create-link.html["Aprenda como associar um link existente ou criar e associar um novo link"^]. Depois de associar o link, retorne a esta tarefa.
+
+
+.Passos
+. Faça login no link:https://console.netapp.com["NetApp Console"^].
+. Selecione o menu image:workloads-menu-icon.png["O ícone do menu hambúrguer é usado para navegar até \"Workloads\", o item de menu do Workload Factory"], *Cargas de trabalho* > *Armazenamento* > *OCI NetApp Storage Service*.
+. Selecione o menu de ações do pool de storage para o qual você deseja ativar o gerenciamento automático de inodes e, em seguida, selecione *Manage*.
+. Em Informações e configurações, passe o cursor sobre a linha *Gerenciamento automático de inode* e selecione o ícone de lápis.
+. Na caixa de diálogo *Automatic inode management*, forneça as seguintes informações:
++
+.. *Aumento do limite*: Insira o aumento percentual máximo para o número de inodes (arquivos) por volume.
+.. *Aumento incremental*: insira a porcentagem para aumentar o número de inodes (arquivos) incrementalmente.
+
+
+. Selecione *Aplicar*.
+
+
+.Resultado
+O gerenciamento automático de inode está habilitado para o pool de storage.
+
+.Informações relacionadas
+* link:add-credentials-oci.html["Adicionar credenciais da OCI"]
+* link:create-link.html["Conecte-se a um sistema OCI NSS com um link"]
+

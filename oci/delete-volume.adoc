@@ -1,0 +1,48 @@
+---
+sidebar: sidebar 
+permalink: oci/delete-volume.html 
+keywords: delete volume, volume deletion, oci nss volume, oci nss, oracle cloud infrastructure 
+summary: Exclua um volume desnecessário de um pool de storage do OCI NetApp Storage Service na NetApp Workload Factory após remover seus relacionamentos de replicação e dividir seus clones. 
+---
+= Excluir um volume do OCI NetApp Storage Service no NetApp Workload Factory
+:allow-uri-read: 
+:icons: font
+:imagesdir: ../media/
+
+
+[role="lead"]
+Exclua um volume de que você não precisa mais de um pool de storage do Oracle Cloud Infrastructure NetApp Storage Service (OCI NSS) no Workload Factory para liberar espaço. Essa operação é irreversível.
+
+.Sobre esta tarefa
+Todos os Snapshots locais do volume são excluídos permanentemente quando você exclui o volume.
+
+Recomendamos que você exclua todos os relacionamentos de replicação existentes para este volume antes de excluí-lo, para evitar a quebra desses relacionamentos.
+
+Volumes que contêm arquivos imutáveis e Snapshots não podem ser excluídos até o término do período de retenção.
+
+Os volumes pai que têm clones não podem ser excluídos até que todos os clones sejam excluídos.
+
+.Antes de começar
+Conclua as seguintes tarefas antes de excluir um volume:
+
+* Credenciais: você precisa link:add-credentials-oci.html["conceder credenciais com a política de permissão de _criação e exclusão_"^]estar no Workload Factory.
+* Relações de replicação: exclua todas as relações de replicação existentes para este volume antes de excluí-lo, para que nenhuma relação interrompida permaneça.
+* Clones: você não pode excluir um volume pai se ele tiver um clone. link:split-cloned-volume.html["Dividir o clone"] do volume pai primeiro.
+
+
+.Passos
+. Faça login no link:https://console.netapp.com["NetApp Console"^].
+. Selecione o menu image:workloads-menu-icon.png["O ícone do menu hambúrguer é usado para navegar até \"Workloads\", o item de menu do Workload Factory"], *Cargas de trabalho* > *Explorador de volumes* > *OCI NetApp Storage Service*.
+. Selecione o menu de ações do volume que você deseja excluir.
+. Selecione *Ações básicas* e, em seguida, *Excluir volume*.
+. Na caixa de diálogo Delete volume, faça o seguinte:
++
+.. Analise as informações sobre a exclusão do volume e selecione *Continuar*.
+.. Digite "delete" para excluir o volume.
+.. Selecione *Excluir* para confirmar.
+
+
+
+
+.Resultado
+O Workload Factory exclui o volume e o remove do Volumes explorer.

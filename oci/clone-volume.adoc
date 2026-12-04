@@ -1,0 +1,38 @@
+---
+sidebar: sidebar 
+permalink: oci/clone-volume.html 
+keywords: clone volume, clone, clone data, flexclone, oci nss volume, oci nss, oracle cloud infrastructure 
+summary: Clone um volume do OCI NetApp Storage Service no NetApp Workload Factory para criar uma cópia de leitura/gravação do volume original para fins de teste. 
+---
+= Clonar um volume do OCI NetApp Storage Service no NetApp Workload Factory
+:allow-uri-read: 
+:icons: font
+:imagesdir: ../media/
+
+
+[role="lead"]
+Clone um volume do Oracle Cloud Infrastructure NetApp Storage Service (OCI NSS) no NetApp Workload Factory para criar uma cópia de leitura/gravação do volume original para testes.
+
+O clone reflete o estado atual dos dados em um ponto no tempo. Você também pode usar clones para conceder a usuários adicionais acesso aos dados sem dar a eles acesso aos dados de produção.
+
+.Sobre esta tarefa
+A clonagem de volume usa a tecnologia FlexClone.
+
+Clonar um volume cria um volume gravável com referências a Snapshots do volume pai. A criação do clone ocorre em segundos. Os dados clonados não residem no clone de volume, mas sim no volume pai. Quaisquer novos dados gravados no volume após a criação do clone residem no clone.
+
+Para que um volume clonado contenha todos os dados do volume pai e quaisquer novos dados adicionados ao clone após a criação, você deve link:split-cloned-volume.html["dividir o clone"] do volume pai. Além disso, você não pode excluir um volume pai se ele tiver um clone. Divida o clone antes de excluir o volume pai.
+
+.Antes de começar
+Você precisa link:add-credentials-oci.html["conceder credenciais com a política de permissão de _criação e exclusão_"^] estar no Workload Factory.
+
+.Passos
+. Faça login no link:https://console.netapp.com["NetApp Console"^].
+. Selecione o menu image:workloads-menu-icon.png["O ícone do menu hambúrguer é usado para navegar até \"Workloads\", o item de menu do Workload Factory"], *Cargas de trabalho* > *Explorador de volumes* > *OCI NetApp Storage Service*.
+. Selecione o menu de ações do volume que você deseja clonar.
+. Selecione *Ações de proteção de dados* e, em seguida, *Clonar volume*.
+. Na caixa de diálogo Clonar volume, insira um nome para o clone de volume.
+. Selecione *Clone*.
+
+
+.Resultado
+O clone de volume aparece no Volumes explorer.
